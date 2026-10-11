@@ -1,26 +1,22 @@
-### [CodeLens Documentation](Home)
+### [CodeLens Wiki](Home)
 
-* **[🏠 Home](Home)**
-* **[🚀 Getting Started & Onboarding](Getting-Started-and-Onboarding)**
-* **[🏛️ Architecture & System Design](Architecture-and-Design)**
-* **[⚡ Background Tasks & Process Manager](Background-Tasks-and-Process-Manager)**
-* **[📊 Intelligence Reports Suite (13 Reports)](Intelligence-Reports-Guide)**
-* **[🌐 Visualizations & 3D Studio](Visualizations-and-Graph-Engine)**
-* **[🔌 REST API Reference](REST-API-Reference)**
-* **[📦 Deployment & Operations](Deployment-and-Operations)**
-
----
-
-### Key Features
-* 100% Offline AST Ingestion
-* In-Memory JGraphT Call Graph
-* 13 Deep Intelligence Reports
-* 11 Background Task Engines
-* Memory Sentinel & Auto-Recovery
-* 2-JAR Fast Rebuild Architecture
+* **[Home](Home)**
+* **[Getting Started & Onboarding](Getting-Started-and-Onboarding)**
+* **[Architecture & System Design](Architecture-and-System-Design)**
+* **[8-Stage Scan Pipeline & Readiness](8-Stage-Scan-Pipeline-and-Readiness)**
+* **[CodeStory & Guided Tours](CodeStory-and-Guided-Tours)**
+* **[Structural Integrity & Audits](Structural-Integrity-and-Audits)**
+* **[Interactive Visualizations & 3D Studio](Interactive-Visualizations-and-3D-Studio)**
+* **[Macro Architecture Studio](Macro-Architecture-Studio)**
+* **[Process Hub & JVM Sentinel](Process-Hub-and-JVM-Sentinel)**
+* **[Intelligence Reports Guide](Intelligence-Reports-Guide)**
+* **[Deployment & Operations](Deployment-and-Operations)**
+* **[Developer CLI & Toolsuite](Developer-CLI-and-Toolsuite)**
+* **[REST & WebSocket API Reference](REST-and-WebSocket-API-Reference)**
 
 ---
 
-### External Links
+**Repository Resources**
+* [Project Context & System Diagrams](https://github.com/manvenpratap/codelens/blob/main/PROJECT_CONTEXT.md)
+* [Interactive Archify Diagrams](https://github.com/manvenpratap/codelens/tree/main/docs/diagrams)
 * [GitHub Repository](https://github.com/manvenpratap/codelens)
-* [Issue Tracker](https://github.com/manvenpratap/codelens/issues)

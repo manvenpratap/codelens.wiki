@@ -42,7 +42,8 @@ Reports are precomputed automatically post-scan or on-demand via `POST /api/repo
 | 10 | `api-catalog` | API Surface & REST Endpoint Catalog | Routes, HTTP methods, controllers, blast radius | HTML, MD, CSV, JSON |
 | 11 | `database-access` | Database & Data Access Flow | Persistence patterns, CRUD ops, target tables | HTML, MD, CSV, JSON |
 | 12 | `concurrency-audit` | Concurrency & Thread Safety Audit | Locks, volatile state, shared collections | HTML, MD, CSV, JSON |
-| 13 | `html-snapshot` | Standalone Offline HTML Snapshot | Bundled single-file offline report bundle | Standalone HTML |
+| 13 | `module-coupling` | Intermodular Class Usage Insights | Cross-module calls, touchpoints & leaks | HTML, MD, CSV, JSON |
+| 14 | `html-snapshot` | Standalone Offline HTML Snapshot | Bundled single-file offline report bundle | Standalone HTML |
 
 ---
 
@@ -122,7 +123,14 @@ Reports are precomputed automatically post-scan or on-demand via `POST /api/repo
   * Unsafe Mutable Collections: Detection of static mutable collections (`ArrayList`, `HashMap`) vulnerable to race conditions without synchronization.
   * Actionable remediation advice for synchronization bottlenecks and lock contention.
 
-### 13. Standalone Offline HTML Snapshot (`html-snapshot`)
+### 13. Intermodular Class Usage & Coupling Insights (`module-coupling`)
+* **Focus**: Granular cross-boundary method invocation matrix and intermodular touchpoint analysis.
+* **Key Features**:
+  * Cross-Module Dependency Matrix: Interactive grid showing caller modules vs callee modules.
+  * Shared Touchpoint Inspector: Drilldown into exact methods invoked across module boundaries.
+  * Leakage & Boundary Violations: Flags unexpected cross-boundary calls that violate clean architecture layering.
+
+### 14. Standalone Offline HTML Snapshot (`html-snapshot`)
 * **Focus**: Portable, zero-dependency HTML file containing interactive SVG diagrams, charts, and report tables.
 * **Output**: Generates a self-contained `.html` file that can be emailed or published to documentation portals without requiring CodeLens to be running.
 

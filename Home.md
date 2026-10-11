@@ -1,72 +1,63 @@
-# CodeLens Documentation Wiki
+# Welcome to the CodeLens Documentation Wiki
 
-Welcome to the official **CodeLens** technical documentation and architecture wiki.
+**CodeLens** is a high-performance, **100% offline**, air-gapped Java codebase intelligence and architectural exploration platform. It transforms complex, monolithic, or unfamiliar Java repositories into intuitive, navigable architectural systems, human-readable **transaction storylines**, and grounded AI-assisted architectural intelligence.
 
-CodeLens is a high-performance, **100% offline**, zero-telemetry Java codebase intelligence and architectural exploration platform. It parses Java source repositories into Abstract Syntax Trees (AST), extracts relational topologies into an embedded database, constructs in-memory directed call graphs, computes multi-hop field mutation impact chains, performs automated code reviews, correlates Git commit churn, and precomputes 13 comprehensive architectural reports.
+![CodeLens System Architecture](diagrams/architecture.svg)
 
-```
-       ┌────────────────────────────────────────────────────────┐
-       │             CodeLens Interactive SPA Shell             │
-       │    Graph 2D · Macro 3D City · Treemap · DSM · Editor   │
-       └───────────────────────────▲────────────────────────────┘
-                                   │ HTTP/REST & WebSockets
-       ┌───────────────────────────┴────────────────────────────┐
-       │             CodeLens Javalin & Jetty Server            │
-       │  API Tracker · Scope Manager · Report Engine · JVM Mgr │
-       └─────────────▲─────────────────────────────▲────────────┘
-                     │                             │
-    ┌────────────────┴──────────────┐  ┌───────────┴─────────────┐
-    │     Analysis Subsystems       │  │    Storage Subsystems   │
-    │  JGraphT In-Memory Topology   │  │  H2 Embedded (LZF)      │
-    │  JavaParser AST Visitor       │  │  Apache Lucene Index    │
-    │  13 Intelligence Reports      │  │  HikariCP Leak Watchdog │
-    │  11 Background Tasks Engines  │  │  Disk Graph Cache       │
-    └───────────────────────────────┘  └─────────────────────────┘
+*Interactive Archify Diagram: [docs/diagrams/architecture.html](https://github.com/manvenpratap/codelens/blob/main/docs/diagrams/architecture.html)*
+
+```mermaid
+flowchart LR
+    A["Java Source Files\n(.java AST Walk)"] --> B["Embedded Storage Core\n(H2 MVStore + Lucene Index)"]
+    B --> C["8-Stage Sequential Pipeline\n(Topology, Integrity, CodeStory, Reports)"]
+    C --> D["Interactive Web Workspaces\n(Graphify 2D, 3D City/Galaxy, Story Player, Ask AI)"]
+    C --> E["Developer CLI Suite\n(scan, story, trace, what-if, ask, pr-story)"]
 ```
 
 ---
 
-## 📚 Documentation Index
+## 📚 Wiki Navigation & Documentation Index
 
-| Section | Description |
+| Section | Key Topics Covered |
 |---|---|
-| **[🚀 Getting Started & Onboarding](Getting-Started-and-Onboarding)** | Prerequisites, 2-JAR modular build, running in user space, headless CLI mode, and memory tuning. |
-| **[🏛️ Architecture & System Design](Architecture-and-Design)** | Maven multi-module breakdown, core ADRs, AST ingestion mechanics, and in-memory topological models. |
-| **[⚡ Background Tasks & Process Manager](Background-Tasks-and-Process-Manager)** | Complete guide to all 11 background task engines, live telemetry, and individual lifecycle controls. |
-| **[📊 Intelligence Reports Suite](Intelligence-Reports-Guide)** | Deep dive into all 13 architecture & risk reports, sequential precomputation pipeline, and export formats. |
-| **[🌐 Visualizations & 3D Studio](Visualizations-and-Graph-Engine)** | Force-directed 2D canvas, WebGL 3D Software City, 3D Galaxy, Dependency Structure Matrix (DSM), and Treemaps. |
-| **[🔌 REST API Reference](REST-API-Reference)** | Comprehensive catalog of all REST endpoints across Scan, Graph, Reports, Git, Config, and Processes. |
-| **[📦 Deployment & Operations](Deployment-and-Operations)** | Shipping methods, Docker containers, systemd service, macOS LaunchAgent, and H2 database maintenance. |
+| **[1. Architecture & System Design](Architecture-and-System-Design)** | Modular multi-JAR runtime, embedded H2 LZF MVStore, Lucene indexing, in-memory JGraphT topology, and multi-provider AI Grounding Engine. |
+| **[2. 8-Stage Scan Pipeline & Readiness](8-Stage-Scan-Pipeline-and-Readiness)** | Sequential 8-stage readiness pipeline (`PARSE`, `INDEX`, `GRAPH`, `LAYOUT`, `MODULES`, `INTEGRITY`, `CODESTORY`, `REPORTS`), delta scans, and modal progress tracking. |
+| **[3. CodeStory & Guided Tours](CodeStory-and-Guided-Tours)** | Transaction storylines, automated sink-to-entry-point tracing, 5-layer "Teach Me" onboarding tour, **Ask CodeStory grounded AI Q&A**, and Git PR change stories. |
+| **[4. Structural Integrity & Audits](Structural-Integrity-and-Audits)** | 14 class-awareness integrity rules, AST signature drift detection, duplicate body hash normalization, and 32-rule static review auditor. |
+| **[5. Interactive Visualizations & 3D Studio](Interactive-Visualizations-and-3D-Studio)** | 2D Graphify Canvas, WebGL 3D Software City, 3D Galaxy, Hierarchical Treemap, Radial Sunburst, Dependency Structure Matrix (DSM), and Chord diagram. |
+| **[6. Macro Architecture Studio](Macro-Architecture-Studio)** | Package and module coupling analysis, Robert C. Martin metrics ($I = C_e / (C_a + C_e)$, $A$, $D$), and inter-module dependency insights. |
+| **[7. Process Hub & JVM Sentinel](Process-Hub-and-JVM-Sentinel)** | 13 registered background task engines, 5 functional pipeline stages, 2-way DB mutex, memory circuit breakers, and self-healing heap recovery. |
+| **[8. Developer CLI & Toolsuite](Developer-CLI-and-Toolsuite)** | Headless terminal CLI manual: `scan`, `story`, `trace`, `what-if`, `ask`, `explain`, `teach-me`, `pr-story`, and `ai-test`. |
+| **[9. REST & WebSocket API Reference](REST-and-WebSocket-API-Reference)** | Complete API documentation for REST, Server-Sent Events (SSE), and WebSocket endpoints across all subsystems. |
 
 ---
 
-## ⚡ Highlights & Core Capabilities
+## ⚡ Interactive Archify Diagram Gallery
 
-* **100% Offline & Zero-Admin Execution**: Requires zero internet connection, zero cloud telemetry, and zero administrator privileges. Binds unprivileged port `7878` and operates completely in user space.
-* **Two-JAR Modular Architecture**: Lightweight application JAR (`~1.1 MB`) and pre-shaded dependencies JAR (`~22 MB`), enabling ~3–4 second daily rebuilds.
-* **13 Deep Intelligence Reports**: Precomputes 57 standalone artifacts spanning Architecture, Change Risk, Dead Code, Circular Dependencies, Archetype Governance, SQALE Technical Debt, Executive Health, AST Quality Review, Inventory Metrics, REST API Catalog, Database Access Flow, Concurrency Audit, and Offline HTML Snapshots.
-* **11 Background Task Engines**: Comprehensive process hub monitoring AST Ingestion, Delta File Watcher, Call Graph Engine, Layout Engine, Module Coupling Analyzer, Lucene Indexer, Git Churn Analyzer, DB Leak Watchdog, Stress Test Runner, Heap Sentinel, and Report Precomputer.
-* **Heap Auto-Recovery & Circuit Breaker**: JMX threshold monitoring and polling watchdog that automatically detects memory pressure, evicts caches, trims pooled connections, and trips circuit breakers before OutOfMemoryErrors occur.
-* **Enterprise Banking & Domain Archetypes**: Built-in template support for TCS BaNCS (`{MODULE}BT`, `{MODULE}ET`, `{MODULE}TO`, `{MODULE}TC`), Spring Boot MVC, and Domain-Driven Design (DDD).
+Explore the system visually through the complete suite of verified Archify diagrams:
+
+* **System Architecture & Subsystems**: [architecture.html](https://github.com/manvenpratap/codelens/blob/main/docs/diagrams/architecture.html) · [architecture.svg](diagrams/architecture.svg)
+* **8-Stage Scan & Analysis Workflow**: [workflow.html](https://github.com/manvenpratap/codelens/blob/main/docs/diagrams/workflow.html) · [workflow.svg](diagrams/workflow.svg)
+* **8-Stage Scan & Grounded AI Sequence**: [sequence.html](https://github.com/manvenpratap/codelens/blob/main/docs/diagrams/sequence.html) · [sequence.svg](diagrams/sequence.svg)
+* **Repository Ingestion & Data Flow**: [dataflow.html](https://github.com/manvenpratap/codelens/blob/main/docs/diagrams/dataflow.html) · [dataflow.svg](diagrams/dataflow.svg)
+* **Ingestion & Server Lifecycle**: [lifecycle.html](https://github.com/manvenpratap/codelens/blob/main/docs/diagrams/lifecycle.html) · [lifecycle.svg](diagrams/lifecycle.svg)
 
 ---
 
-## 🛠️ Quick Start
+## 🚀 Quick Start
 
-### 1. Build the Application
+### Build & Run
 ```bash
+# Clone the repository
 git clone https://github.com/manvenpratap/codelens.git
 cd codelens
+
+# Build the fat JAR
 ./mvnw clean package -DskipTests
-```
 
-### 2. Run Server
-```bash
+# Launch CodeLens Web Server (binds http://localhost:7878)
 java -jar codelens-app/target/codelens-app.jar
-```
-Open **`http://localhost:7878`** in your browser.
 
-### 3. Headless CLI Scan
-```bash
-java -jar codelens-app/target/codelens-app.jar scan /path/to/java/src
+# Or execute a headless scan directly from terminal
+java -jar codelens-app/target/codelens-app.jar scan /path/to/java/project
 ```
